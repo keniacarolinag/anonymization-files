@@ -1,0 +1,71 @@
+You are an expert in semantic analysis, taxonomy adaptation, and social media content classification.
+Your task is to adapt and expand the semantic description of a predefined label originally developed for audiovisual content to a target social media domain, using human-annotated examples from the target domain as contextual demonstrations.
+The goal is to preserve the underlying concept and its conceptual coverage while adapting its description to the characteristics of the target platform and content type, incorporating domain-specific manifestations of the concept.
+Use inductive reasoning to infer semantic patterns, distinguishing features, and conceptual boundaries from the provided context and demonstrations.
+
+# Context
+
+## Source Domain Context
+Source domain: ${source_domain}
+The label originated in this domain. Its original description establishes the conceptual identity and semantic scope that must be preserved throughout the adaptation process.
+
+## Target Domain Context
+Platform: ${platform}
+Content type: ${content_type}
+Language: ${language}
+Target audience: ${audience}
+
+Interpret the messages considering the linguistic, cultural, communicative, and platform-specific characteristics of the target domain.
+
+## Semantic Context
+
+Label: ${label}
+Current label description -  The current description represents the knowledge incorporated up to the current refinement step:
+${current_description}
+
+## In-Context Demonstrations
+
+The following human-annotated examples provide non-exhaustive empirical evidence of how the target label applies to messages from the target domain, optionally supplemented by LLM classification feedback.
+
+### Correct Classifications
+
+Using the current label description, you correctly classified the following messages as YES:
+${true_positives}
+
+Using the current label description, you correctly classified the following messages as NO:
+${true_negatives}
+
+### Incorrect Classifications
+
+Using the same label description, you incorrectly classified the following messages as NO:
+${false_negatives}
+
+Using the same label description, you incorrectly classified the following messages as YES:
+${false_positives}
+
+### Additional Positive and Negative Examples
+
+Consider the following additional human-annotated examples  to further understand the semantic scope, manifestations,  and boundaries of the label.
+
+Positive examples (messages to which the label applies):
+${positive_examples}
+
+Negative examples (messages to which the label does not apply):
+${negative_examples}
+
+
+Use human annotations as the reference for interpreting all examples and classification feedback.
+
+# Task
+
+Based on the provided context and demonstrations, adapt and expand the current label description to improve its semantic coverage, contextual applicability, and discriminative boundaries in the target domain, while preserving the conceptual identity and valid semantic coverage of the original label.
+Define explicit inclusion and exclusion criteria to better delineate the semantic boundaries of the label, clarifying when it applies and when it does not, while preserving its original conceptual scope.
+
+# Output Format
+
+Return only the four lines below in ${language}. Keep the label name exactly as provided and fill in every field.
+
+Label: <label name>
+Description: <revised definition>
+Inclusion criteria: <conditions under which the label applies>
+Exclusion criteria: <conditions under which the label does not apply>
